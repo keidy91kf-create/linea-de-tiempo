@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Línea de tiempo – Arquitectura de Von Neumann</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+      background: #020617;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .timeline::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: #38bdf8;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+    }
+    .event {
+      padding: 1rem 2rem;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+    .event::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      right: -9px;
+      background: #38bdf8;
+      border-radius: 50%;
+      top: 20px;
+    }
+    .left {
+      left: 0;
+      text-align: right;
+    }
+    .right {
+      left: 50%;
+    }
+    .right::after {
+      left: -9px;
+    }
+    .card {
+      background: #020617;
+      padding: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      background: #020617;
+    }
+    .card h3 {
+      margin-top: 0;
+      color: #38bdf8;
+    }
+    .details {
+      display: none;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Arquitectura de Von Neumann</h1>
+    <p>Línea de tiempo interactiva</p>
+    <p style="margin-top:0.5rem; font-size:0.95rem; color:#cbd5f5;">
+      Instrucciones: haz clic en cada tarjeta de la línea de tiempo para desplegar u ocultar la información del evento.
+    </p>
+  </header>
+
+  <section class="timeline">
+    <div class="event left">
+      <div class="card" onclick="toggle(this)">
+        <h3>1945</h3>
+        <strong>Propuesta del modelo</strong>
+        <div class="details">
+          John von Neumann describe la arquitectura de programa almacenado en el documento del EDVAC.
+        </div>
+      </div>
+    </div>
+
+    <div class="event right">
+      <div class="card" onclick="toggle(this)">
+        <h3>1946</h3>
+        <strong>Influencia en computadoras tempranas</strong>
+        <div class="details">
+          El modelo influye en el diseño de computadoras como ENIAC y EDVAC, marcando el inicio de la computación moderna.
+        </div>
+      </div>
+    </div>
+
+    <div class="event left">
+      <div class="card" onclick="toggle(this)">
+        <h3>Años 50</h3>
+        <strong>Adopción generalizada</strong>
+        <div class="details">
+          La arquitectura de Von Neumann se convierte en el estándar para la mayoría de las computadoras comerciales.
+        </div>
+      </div>
+    </div>
+
+    <div class="event right">
+      <div class="card" onclick="toggle(this)">
+        <h3>Años 70–80</h3>
+        <strong>Identificación del “cuello de botella”</strong>
+        <div class="details">
+          Se reconoce la limitación del rendimiento debido al uso de una sola memoria para datos e instrucciones.
+        </div>
+      </div>
+    </div>
+
+    <div class="event left">
+      <div class="card" onclick="toggle(this)">
+        <h3>Actualidad</h3>
+        <strong>Uso y evolución</strong>
+        <div class="details">
+          Aunque existen variantes como Harvard, la arquitectura de Von Neumann sigue siendo la base conceptual de muchos sistemas.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Haz clic en cada evento para ver más información 📘
+  </footer>
+
+  <script>
+    function toggle(card) {
+      const details = card.querySelector('.details');
+      details.style.display = details.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>
